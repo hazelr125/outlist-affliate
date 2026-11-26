@@ -27,6 +27,8 @@ Replace `TAG` with the real Associates/network ID, check each merchant's trackin
 4. Products tab: add a product, then delete it.
 
 ## Deploy on Vercel
-1. Push this folder to GitHub (repo root = this folder).
+1. Push this folder to GitHub (repo root = this folder; `main.py` must be at the root).
 2. vercel.com → Add New → Project → import the repo → Deploy (no settings needed).
 3. Caveat: SQLite lives in `/tmp` on Vercel, so data resets on cold starts and isn't shared between instances. Fine for a demo; for real use switch to a hosted DB (Neon/Supabase Postgres, Turso).
+
+The UI lives in `page.py` (HTML as a Python string) so it is always bundled with the serverless function. Vercel auto-detects `main.py` and its `app` — no vercel.json needed.

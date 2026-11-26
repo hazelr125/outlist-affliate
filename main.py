@@ -3,7 +3,9 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import RedirectResponse, FileResponse
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
+from page import HTML
 
 # Vercel's filesystem is read-only except /tmp, so the SQLite file lives there when deployed.
 # NOTE: /tmp is ephemeral on serverless (resets on cold start, not shared between instances).
@@ -89,7 +91,7 @@ class NewLink(BaseModel): product_id: int; proposal_id: int; slug: str | None = 
 class NewProduct(BaseModel): name: str; merchant: str = "Amazon.in"; url: str; commission_pct: float; price: float = 0
 
 @app.get("/")
-def home(): return FileResponse(os.path.join(os.path.dirname(__file__), "static", "index.html"))
+def home(): return HTMLResponse(HTML)
 
 @app.get("/r/{code}")
 def go(code: str, request: Request):
