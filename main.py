@@ -15,6 +15,19 @@ ASSUMED_CONV = 0.03        # assumed share of clicks that become purchases (esti
 BOT = re.compile(r"bot|crawl|spider|preview|whatsapp|facebookexternalhit|telegram|slack|curl", re.I)
 app = FastAPI(title="Outist Affiliate Tracker")
 
+@app.middleware("http")
+async def fix_path(request: Request, call_next):
+    # Defensive: if a leftover Vercel rewrite hands us /api/index[/...], map it back to the real path.
+    p = request.scope["path"]
+    if p == "/api/index": request.scope["path"] = "/"
+    elif p.startswith("/api/index/"): request.scope["path"] = p[len("/api/index"):]
+    return await call_next(request)
+
+@app.exception_handler(404)
+async def not_found(request: Request, exc):
+    from fastapi.responses import JSONResponse
+    return JSONResponse({"detail": getattr(exc, "detail", "Not Found"), "path_seen_by_app": request.scope["path"]}, status_code=404)
+
 def run(sql, args=()):
     c = sqlite3.connect(DB); cur = c.execute(sql, args); c.commit(); i = cur.lastrowid; c.close(); return i
 
