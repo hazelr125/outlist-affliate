@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outist · Affiliate links</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#F7F7F8;--ink:#111;--mut:#64748b;--lime:#C6F639;--line:#E6E6E9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9;background:var(--ink);border-radius:999px;padding:6px;display:flex;gap:4px;max-width:calc(100% - 24px)}
+nav b{color:#fff;padding:8px 16px;font-weight:700}nav a{color:#fff;padding:8px 16px;border-radius:999px;text-decoration:none;font-size:14px;white-space:nowrap}
+nav a.on{background:var(--lime);color:var(--ink);font-weight:700}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+h1{font-size:clamp(38px,7vw,72px);line-height:.98;letter-spacing:-.03em;margin:0 0 18px;font-weight:700;max-width:14ch}
+h2{font-size:28px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.1}
+.hero{padding:120px 0 36px}.sub{color:var(--mut);max-width:52ch;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1.6fr 1fr}
+@media(max-width:800px){.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+.stat{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}.lbl{color:var(--mut);font-size:13px}
+.btn{background:var(--lime);color:var(--ink);border:0;border-radius:999px;padding:11px 20px;font:700 14px "Space Grotesk",sans-serif;cursor:pointer}
+.btn.ghost{background:#fff;border:1px solid var(--line);font-weight:500}.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pill{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12px}
+section{display:none;padding-bottom:50px}section.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-weight:500;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.r{text-align:right}.scroll{overflow-x:auto}
+code{background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:13px}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+select,input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit}
+.row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.row:last-child{border:0}
+.bar{height:8px;border-radius:99px;background:#fff;border:1px solid var(--line);overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--ink)}
+.step{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;margin-bottom:10px}
+.step button{width:34px;height:34px;border-radius:50%;border:0;background:var(--lime);font:700 18px sans-serif;cursor:pointer}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);border:1px solid var(--ink);margin-right:6px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:20px}details[open] summary::after{content:"−"}details p{color:var(--mut);margin:10px 0 0;max-width:60ch}
+footer{border-top:1px solid var(--line);padding:36px 0;margin-top:30px;font-size:14px;color:var(--mut)}footer .grid{grid-template-columns:2fr 1fr 1fr 1fr}
+footer b{color:var(--ink);display:block;margin-bottom:8px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;display:none;z-index:10}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style></head><body>
+<nav><b>outist</b><a href="#analytics" data-t="analytics">Analytics</a><a href="#links" data-t="links">Links</a><a href="#create" data-t="create">Create link</a><a href="#products" data-t="products">Products</a></nav>
+<div class="wrap">
+<div class="hero"><p class="eyebrow">Affiliate links</p></div>
+
+<section id="analytics"><div class="grid g4" id="stats"></div>
+<div class="grid g2" style="margin-top:14px"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Clicks, last 14 days</h2><select id="flt" style="width:auto"></select></div><svg id="chart" viewBox="0 0 600 170" style="width:100%;margin-top:10px"></svg></div>
+<div class="card"><h2><span class="live"></span>Live clicks</h2><div id="feed"></div><button class="btn ghost" id="sim" style="margin-top:12px">Simulate a click</button></div></div>
+<div class="grid g2" style="margin-top:14px"><div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><h2>Devices</h2><div id="dev"></div></div><div class="card"><h2>Sources</h2><div id="ref"></div></div></div>
+<div class="card"><h2>Earnings estimator</h2><p class="lbl">Assumes 3% of clicks buy at 6% commission.</p>
+<div id="roi"></div></div></div></section>
+
+<section id="links"><div class="card scroll"><table><thead><tr><th>Product</th><th>Proposal</th><th>Short link</th><th class="r">Clicks</th><th class="r">Unique</th><th class="r">Orders</th><th class="r">Earned</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+
+<section id="create"><div class="card" style="max-width:520px"><h2>New affiliate link</h2><p class="lbl">Pick a product from a proposal's packing list.</p>
+<label>Proposal</label><select id="pp"></select><label>Product</label><select id="pr"></select><label>Custom slug (optional)</label><input id="slug" placeholder="spiti-jacket" maxlength="30"><br><br>
+<button class="btn" id="mk">Create link</button><div id="out" style="margin-top:16px"></div></div></section>
+
+
+<section id="products"><div class="grid g2" style="grid-template-columns:1.6fr 1fr;align-items:start">
+<div class="card scroll"><h2>Products</h2><p class="lbl">Deleting a product also removes its links and their click history.</p><table><thead><tr><th>Product</th><th class="r">Commission</th><th class="r">Price</th><th></th></tr></thead><tbody id="prows"></tbody></table></div>
+<div class="card"><h2>Add a product</h2><label>Name</label><input id="pn" placeholder="Quechua trekking jacket" maxlength="80">
+<label>Merchant</label><input id="pm" value="Amazon.in" maxlength="40"><label>Product URL</label><input id="pu" type="url" placeholder="https://www.amazon.in/dp/...">
+<label>Commission (%)</label><input id="pc" type="number" min="0" max="100" step="0.1" value="5"><label>Price (₹)</label><input id="pv" type="number" min="0" value="999"><br><br>
+<button class="btn" id="padd">Add product</button><div id="pout" style="margin-top:12px"></div></div></div></section>
+
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),api=(u,o)=>fetch(u,o).then(async r=>{const j=await r.json();if(!r.ok)throw new Error(j.detail||"Something went wrong");return j});
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN"),tint=["#E4EEFF","#FFE9D6","#EDE4FF","#DDF5E7","#FFE1E7"];
+const pill=t=>`<span class="pill" style="background:${tint[[...t].reduce((a,c)=>a+c.charCodeAt(0),0)%5]}">${t}</span>`;
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const base=location.origin;let P=[],PR=[],L=[],roi={a:50,b:12,c:3000};
+function tab(){const t=(location.hash||"#analytics").slice(1);document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.t===t))}
+addEventListener("hashchange",tab);
+const bars=(el,o)=>{const m=Math.max(1,...Object.values(o));$(el).innerHTML=Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="margin-top:12px;font-size:14px"><div class="row" style="padding:0;border:0"><span>${k}</span><span>${v}</span></div><div class="bar"><i style="width:${v/m*100}%"></i></div></div>`).join("")||'<p class="lbl">No clicks yet.</p>'};
+async function stats(){const f=$("#flt").value,a=await api("/api/analytics"+(f?"?proposal_id="+f:""));
+$("#stats").innerHTML=[["Clicks",a.clicks],["Unique visitors",a.uniques],["Confirmed earnings",inr(a.earned)+` · ${a.orders} orders`],["Estimated earnings",inr(a.estimated)]].map(([l,v])=>`<div class="card"><div class="lbl">${l}</div><div class="stat" style="font-size:${String(v).length>10?22:34}px">${v}</div></div>`).join("");
+const m=Math.max(1,...a.series.map(x=>x.n)),w=600/a.series.length;
+$("#chart").innerHTML=a.series.map((x,i)=>{const h=x.n/m*130;return `<rect x="${i*w+4}" y="${140-h}" width="${w-8}" height="${h}" rx="5" fill="${i==a.series.length-1?"#111":"#C6F639"}"><title>${x.d}: ${x.n}</title></rect><text x="${i*w+w/2}" y="162" font-size="10" text-anchor="middle" fill="#64748b">${x.d.slice(8)}</text>`}).join("");
+$("#feed").innerHTML=a.feed.map(c=>`<div class="row"><span>${c.product}<br><span class="lbl">${c.device} · ${c.referrer}</span></span><span class="lbl">${new Date(c.ts+"Z").toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</span></div>`).join("")||'<p class="lbl">No clicks yet.</p>';
+bars("#dev",a.devices);bars("#ref",a.referrers)}
+async function table(){L=await api("/api/links");$("#rows").innerHTML=L.map(l=>`<tr style="opacity:${l.active?1:.45}"><td>${l.product}<br>${pill(l.merchant)}</td><td>${l.proposal}</td><td><code>/r/${l.code}</code></td><td class="r">${l.clicks}</td><td class="r">${l.uniques}</td><td class="r">${l.orders}</td><td class="r">${inr(l.earned)}</td><td class="r" style="white-space:nowrap"><button class="btn ghost" data-c="${l.code}">Copy</button> <a class="btn ghost" style="text-decoration:none;display:inline-block" href="/r/${l.code}" target="_blank">Open</a> <button class="btn ghost" data-t="${l.id}">${l.active?"Switch off":"Switch on"}</button></td></tr>`).join("");}
+$("#rows").onclick=async e=>{const c=e.target.dataset.c,t=e.target.dataset.t;if(c){navigator.clipboard.writeText(`${base}/r/${c}`);toast("Link copied")}if(t){await api(`/api/links/${t}/toggle`,{method:"POST"});await table()}};
+$("#sim").onclick=async()=>{if(!L.length)return;const l=L[Math.floor(Math.random()*L.length)];await api("/api/simulate/"+l.code,{method:"POST"});await Promise.all([stats(),table()]);toast("Click recorded on "+l.code)};
+$("#flt").onchange=stats;
+$("#mk").onclick=async()=>{try{const r=await api("/api/links",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({product_id:+$("#pr").value,proposal_id:+$("#pp").value,slug:$("#slug").value||null})});const u=`${base}/r/${r.code}`;
+$("#out").innerHTML=`<p class="lbl">Your link is live</p><code>${u}</code> <button class="btn" id="cp">Copy</button>`;$("#cp").onclick=()=>{navigator.clipboard.writeText(u);toast("Link copied")};await table()}catch(e){$("#out").innerHTML=`<p style="color:#b42318">${e.message}</p>`}};
+function drawRoi(){const v=roi.a*roi.b*.03*roi.c*.06,S=(k,l,s)=>`<div class="lbl">${l}</div><div class="step"><button data-k="${k}" data-d="-${s}" aria-label="Decrease">−</button><b>${k=="c"?inr(roi[k]):roi[k]}</b><button data-k="${k}" data-d="${s}" aria-label="Increase">+</button></div>`;
+$("#roi").innerHTML=S("a","Proposals a month",10)+S("b","Link clicks per proposal",2)+S("c","Average order",500)+`<div class="lbl">Estimated per month</div><div class="stat">${inr(v)}</div>`}
+$("#roi").onclick=e=>{const k=e.target.dataset.k;if(!k)return;roi[k]=Math.max(k=="c"?500:1,roi[k]+ +e.target.dataset.d);drawRoi()};
+async function prods(){P=await api("/api/products");
+$("#pr").innerHTML=P.map(p=>`<option value="${p.id}">${p.name} · ${p.merchant} · ${p.commission_pct}%</option>`).join("");
+$("#prows").innerHTML=P.map(p=>`<tr><td>${esc(p.name)}<br>${pill(p.merchant)} <a class="lbl" href="${esc(p.url)}" target="_blank" rel="noopener">View page</a></td><td class="r">${p.commission_pct}%</td><td class="r">${inr(p.price)}</td><td class="r"><button class="btn ghost" data-del="${p.id}">Delete</button></td></tr>`).join("")||'<tr><td colspan="4" class="lbl">No products yet. Add one.</td></tr>'}
+$("#prows").onclick=async e=>{const d=e.target.dataset.del;if(!d)return;const p=P.find(x=>x.id==d);
+if(!confirm(`Delete "${p.name}"? Its short links and click history will be removed too.`))return;
+try{await api("/api/products/"+d,{method:"DELETE"});await Promise.all([prods(),table(),stats()]);toast("Product deleted")}catch(er){toast(er.message)}};
+$("#padd").onclick=async()=>{try{await api("/api/products",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("#pn").value,merchant:$("#pm").value,url:$("#pu").value,commission_pct:+$("#pc").value,price:+$("#pv").value||0})});
+$("#pn").value=$("#pu").value="";$("#pout").innerHTML="";await prods();toast("Product added")}catch(e){$("#pout").innerHTML=`<p style="color:#b42318">${e.message}</p>`}};
+(async()=>{PR=await api("/api/proposals");await prods();
+$("#pp").innerHTML=PR.map(p=>`<option value="${p.id}">${p.title}</option>`).join("");
+$("#flt").innerHTML='<option value="">All proposals</option>'+PR.map(p=>`<option value="${p.id}">${p.title}</option>`).join("");
+tab();drawRoi();await table();await stats();setInterval(stats,8000)})();
+</script></body></html>
